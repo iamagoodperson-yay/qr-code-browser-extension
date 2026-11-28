@@ -8,27 +8,18 @@ async function setCurrentLink() {
     lastFocusedWindow: true
   });
   linkInput.value = tab.url;
-  generateQRCode(tab.url);
-}
-
-function generateQRCode(url) {
-  if (qrCode) {
-    qrCode.makeCode(url);
-  } else {
-   qrCode = new QRCode("qr-code", {
-      text: url,
+  qrCode = new QRCode("qr-code", {
+      text: tab.url,
       width: 256,
       height: 256,
       colorDark: "#000000",
       colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.H,
     });
-  }
 }
+setCurrentLink();
 
 linkInput.addEventListener("input", (event) => {
   const newUrl = event.target.value;
-  generateQRCode(newUrl);
+  qrCode.makeCode(newUrl);
 });
-
-setCurrentLink();

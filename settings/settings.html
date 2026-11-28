@@ -14,10 +14,12 @@
       <a href="../popup.html" class="back">⬅</a>
       <h1>Settings</h1>
     </div>
-    <input type="checkbox" id="dark-mode-toggle">
-    <label for="dark-mode-toggle">Dark Mode</label>
+    <div class="setting">
+      <label for="dark-mode-toggle">Dark Mode</label>
+      <input type="checkbox" id="dark-mode-toggle" ${isDarkMode ? 'checked' : ''}>
+    </div>
   </main>
-  <script src="scripts.js" defer></script>
+  <script src="settings.js" defer></script>
 </body>
 
 </html>

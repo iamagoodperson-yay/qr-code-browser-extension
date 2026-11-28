@@ -3,7 +3,10 @@
   "description": "Browser extension that generates qr codes in browser",
   "version": "1.0",
   "manifest_version": 3,
-  "permissions": ["tabs"],
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": "icon.png"

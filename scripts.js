@@ -1,8 +1,21 @@
 const qrCodeContainer = document.getElementById("qr-code");
 const linkInput = document.getElementById("cur-link");
+const body = document.body;
+
+var isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 var qrCode;
 
-async function setCurrentLink() {
+const changeMode = (isDark) => {
+  if (isDark) {
+    body.classList.add("dark-mode");
+    document.documentElement.style.setProperty('color-scheme', 'dark');
+  } else {
+    body.classList.remove("dark-mode");
+    document.documentElement.style.setProperty('color-scheme', 'light');
+  }
+}
+
+const setCurrentLink = async () => {
   const [tab] = await browser.tabs.query({
     active: true,
     lastFocusedWindow: true
@@ -18,6 +31,15 @@ async function setCurrentLink() {
     });
 }
 setCurrentLink();
+
+// bakamitai
+
+const getDarkMode = async () => {
+  const { darkMode } = await browser.storage.local.get("darkMode");
+  isDarkMode = darkMode;
+  changeMode(isDarkMode);
+}
+getDarkMode();
 
 linkInput.addEventListener("input", (event) => {
   const newUrl = event.target.value;

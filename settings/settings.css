@@ -9,3 +9,11 @@
 .header a {
   font-size: 2rem;
 }
+
+.setting {
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}

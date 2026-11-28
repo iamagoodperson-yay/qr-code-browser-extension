@@ -1,15 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
-:root {
-  --foreground: #000000;
-  --background: #ffffff;
-}
-
 @media (prefers-color-scheme: dark) {
-  :root {
-    --foreground: #ffffff;
-    --background: #000000;
-  }
   html {
     color-scheme: dark;
   }
@@ -23,11 +14,16 @@
 
 body {
   width: 300px;
-  color: var(--foreground);
-  background: var(--background);
+  color: black;
+  background: white;
   font-family: "Noto Sans", Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.dark-mode {
+  color: white;
+  background: black;
 }
 
 main {

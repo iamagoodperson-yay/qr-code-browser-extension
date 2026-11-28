@@ -26,12 +26,6 @@ main {
   align-items: center;
 }
 
-#qr-code {
-  width: 100%;
-  aspect-ratio: 1/1;
-  background-color: black;
-}
-
 #cur-link {
   width: 100%;
 }

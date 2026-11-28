@@ -1,14 +1,14 @@
 const darkModeCheckbox = document.getElementById("dark-mode-toggle");
-const body = document.body;
+const html = document.documentElement;
 var isDarkMode;
 
 const changeMode = (isDark) => {
   if (isDark) {
-    body.classList.add("dark-mode");
-    document.documentElement.style.setProperty('color-scheme', 'dark');
+    html.dataset.theme = "dark";
+    html.style.setProperty('color-scheme', 'dark');
   } else {
-    body.classList.remove("dark-mode");
-    document.documentElement.style.setProperty('color-scheme', 'light');
+    html.dataset.theme = "light";
+    html.style.setProperty('color-scheme', 'light');
   }
 }
 

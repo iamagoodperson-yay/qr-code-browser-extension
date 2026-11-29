@@ -2,37 +2,49 @@ const qrCodeContainer = document.getElementById("qr-code");
 const linkInput = document.getElementById("cur-link");
 const copyButton = document.getElementById("copy-btn");
 const downloadButton = document.getElementById("download-btn");
+const resetButton = document.getElementById("reset-btn");
 const html = document.documentElement;
+const storage = browser.storage.local;
 
 var isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+var linkTxt = "";
 var padding = 16;
 var mainColor = "#000000";
 var bgColor = "#ffffff";
 var qrCode;
 
 const load = async () => {
-  const { darkMode } = await browser.storage.local.get("darkMode");
-  isDarkMode = darkMode ?? isDarkMode;
-  changeMode(isDarkMode);
-
-  const { paddingNum } = await browser.storage.local.get("paddingNum");
-  padding = paddingNum ?? padding;
-  qrCodeContainer.style.padding = `${padding}px`;
-
-  const { mainColor: main } = await browser.storage.local.get("mainColor");
-  mainColor = main ?? mainColor;
-  const { bgColor: bg } = await browser.storage.local.get("bgColor");
-  bgColor = bg ?? bgColor;
-}
-
-const generateQR = async () => {
   const [tab] = await browser.tabs.query({
     active: true,
     lastFocusedWindow: true
   });
-  linkInput.value = tab.url;
+  const { currTab } = await storage.get("currTab");
+  if (currTab === tab.id) {
+    const { link } = await storage.get("link");
+    linkTxt = link ?? linkTxt;
+  } else {
+    linkTxt = tab.url;
+    await storage.set({ currTab: tab.id, link: linkTxt });
+  }
+  linkInput.value = linkTxt;
+
+  const { darkMode } = await storage.get("darkMode");
+  isDarkMode = darkMode ?? isDarkMode;
+  changeMode(isDarkMode);
+
+  const { paddingNum } = await storage.get("paddingNum");
+  padding = paddingNum ?? padding;
+  qrCodeContainer.style.padding = `${padding}px`;
+
+  const { mainColor: main } = await storage.get("mainColor");
+  mainColor = main ?? mainColor;
+  const { bgColor: bg } = await storage.get("bgColor");
+  bgColor = bg ?? bgColor;
+}
+
+const generateQR = async () => {
   qrCode = new QRCode("qr-code", {
-    text: tab.url,
+    text: linkTxt,
     width: 256,
     height: 256,
     colorDark: mainColor,
@@ -75,28 +87,30 @@ const expandCanvas = (ogCanvas) => {
 const saveInHistory = async () => {
   const entry = {
     time: Date.now(),
-    url: linkInput.value,
+    url: linkTxt,
     mainColor: mainColor,
     bgColor: bgColor,
     padding: padding
   }
 
-  const { history = [] } = await browser.storage.local.get("history");
+  const { history = [] } = await storage.get("history");
   history.unshift(entry);
   if (history.length > 25) {
     history.pop();
   }
-  await browser.storage.local.set({ history });
+  await storage.set({ history });
 }
 
 linkInput.addEventListener("input", (event) => {
-  const newUrl = event.target.value;
-  qrCode.makeCode(newUrl);
+  linkTxt = event.target.value;
+  storage.set({ link: linkTxt });
+  qrCode.makeCode(linkTxt);
 });
 
 copyButton.addEventListener("click", async () => {
   const ogCanvas = qrCodeContainer.querySelector("canvas");
   if (ogCanvas) {
+    saveInHistory();
     const canvas = expandCanvas(ogCanvas);
     const blob = await new Promise((resolve) => 
       canvas.toBlob(resolve, "image/png")
@@ -106,7 +120,6 @@ copyButton.addEventListener("click", async () => {
         "image/png": blob
       })
     ]);
-    await saveInHistory();
 
     const originalText = copyButton.textContent;
     copyButton.textContent = "Copied!";
@@ -132,4 +145,15 @@ downloadButton.addEventListener("click", () => {
       downloadButton.textContent = originalText;
     }, 2000);
   }
+});
+
+resetButton.addEventListener("click", async () => {
+  const [tab] = await browser.tabs.query({
+    active: true,
+    lastFocusedWindow: true
+  });
+  linkTxt = tab.url;
+  storage.set({ link: linkTxt });
+  linkInput.value = linkTxt;
+  qrCode.makeCode(linkTxt);
 });

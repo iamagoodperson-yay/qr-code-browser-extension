@@ -10,12 +10,23 @@
   font-size: 2rem;
 }
 
+#clear-history {
+  margin-left: auto;
+  padding: 8px 12px;
+  font-size: 1rem;
+
+  color: var(--text-color);
+
+  border: none;
+  border-radius: 8px;
+}
+
 #history-list {
-  width: 80%;
+  width: 90%;
   max-height: 400px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
 
   overflow-y: auto;
 }
@@ -26,5 +37,16 @@
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
+}
+
+.history-entry span {
+  font-size: 1rem;
+}
+
+.history-entry button {
+  font-size: 1.5rem;
+  margin-left: auto;
+  background: none;
+  border: none;
 }

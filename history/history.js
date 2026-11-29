@@ -1,6 +1,7 @@
 const historyContainer = document.getElementById("history-list");
 const clearHistoryButton = document.getElementById("clear-history");
 const html = document.documentElement;
+const storage = browser.storage.local;
 
 var isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -15,15 +16,16 @@ const changeMode = (isDark) => {
 }
 
 const load = async () => {
-  const { darkMode } = await browser.storage.local.get("darkMode");
+  const { darkMode } = await storage.get("darkMode");
   isDarkMode = darkMode;
   changeMode(isDarkMode);
 
-  const { history: hist } = await browser.storage.local.get("history");
+  const { history: hist } = await storage.get("history");
   const history = hist ?? [];
   for (const entry of history) {
     const historyEntry = document.createElement("div");
     historyEntry.classList.add("history-entry");
+
     const qrCodeContainer = document.createElement("div");
     qrCodeContainer.classList.add("qr-code-container");
     new QRCode(qrCodeContainer, {
@@ -34,10 +36,36 @@ const load = async () => {
       colorLight: entry.bgColor,
       correctLevel: QRCode.CorrectLevel.M,
     });
+
     const urlText = document.createElement("span");
     urlText.textContent = entry.url;
+    
+    const setCurrBtn = document.createElement("button");
+    setCurrBtn.textContent = "↩️";
+    setCurrBtn.addEventListener("click", async () => {
+      await storage.set({
+        link: entry.url,
+        mainColor: entry.mainColor,
+        bgColor: entry.bgColor,
+        paddingNum: entry.padding
+      });
+      window.history.back();
+    });
+
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "🗑️";
+    delBtn.addEventListener("click", async () => {
+      const { history: hist } = await storage.get("history");
+      const history = hist ?? [];
+      const updatedHistory = history.filter((e) => e.time !== entry.time);
+      await storage.set({ history: updatedHistory });
+      historyEntry.remove();
+    });
+
     historyEntry.appendChild(qrCodeContainer);
     historyEntry.appendChild(urlText);
+    historyEntry.appendChild(setCurrBtn);
+    historyEntry.appendChild(delBtn);
     historyContainer.appendChild(historyEntry);
   }
 }
@@ -48,7 +76,7 @@ const init = async () => {
 init();
 
 clearHistoryButton.addEventListener("click", async () => {
-  await browser.storage.local.set({ history: [] });
+  await storage.set({ history: [] });
   while (historyContainer.firstChild) {
     historyContainer.firstChild.remove();
   }

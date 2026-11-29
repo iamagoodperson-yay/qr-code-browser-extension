@@ -11,22 +11,20 @@
 }
 
 .setting {
-  width: 80%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  width: 90%;
+  display: flex;
+  flex-direction: row;
   align-items: center;
+  gap: 8px;
 }
 
 .color-container {
-  width: 80%;
+  width: 90%;
   display: flex;
   flex-direction: row;
-  gap: 16px;
 }
 
 .color-settings {
-  height: 128px;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
@@ -39,11 +37,16 @@
   align-items: center;
 }
 
-#example-qr {
+.example-qr-container {
+  width: 133.5px;
+  height: 133.5px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
 
+#example-qr {
   background: white;
   padding: 16px;
 }

@@ -5,6 +5,7 @@ const mainColorDiv = document.getElementById("main-color");
 const bgColorDiv = document.getElementById("bg-color");
 const exampleQr = document.getElementById("example-qr");
 const html = document.documentElement;
+const storage = browser.storage.local;
 
 const url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 var isDarkMode;
@@ -35,20 +36,21 @@ const generateQR = async () => {
 }
 
 const load = async () => {
-  const { darkMode } = await browser.storage.local.get("darkMode");
+  const { darkMode } = await storage.get("darkMode");
   isDarkMode = darkMode;
   darkModeCheckbox.checked = isDarkMode;
   changeMode(isDarkMode);
 
-  const { paddingNum } = await browser.storage.local.get("paddingNum");
+  const { paddingNum } = await storage.get("paddingNum");
   const padding = paddingNum ?? 16;
   paddingDiv.value = padding;
   paddingValue.textContent = `${padding}px`;
-  exampleQr.style.padding = `${paddingNum/2}px`;
+  exampleQr.style.padding = `${paddingNum*0.375}px`;
 
-  const { mainColor: main } = await browser.storage.local.get("mainColor");
+  const { mainColor: main } = await storage.get("mainColor");
   mainColorDiv.value = main ?? "#000000";
-  const { bgColor: bg } = await browser.storage.local.get("bgColor");
+
+  const { bgColor: bg } = await storage.get("bgColor");
   const bgColor = bg ?? "#ffffff";
   bgColorDiv.value = bgColor;
   exampleQr.style.background = bgColor;
@@ -62,26 +64,26 @@ init();
 
 darkModeCheckbox.addEventListener("change", (event) => {
   isDarkMode = event.target.checked;
-  browser.storage.local.set({ darkMode: isDarkMode });
+  storage.set({ darkMode: isDarkMode });
   changeMode(isDarkMode);
 });
 
 paddingDiv.addEventListener("input", (event) => {
   const paddingNum = Number(event.target.value);
-  browser.storage.local.set({ paddingNum: paddingNum });
+  storage.set({ paddingNum: paddingNum });
   paddingValue.textContent = `${paddingNum}px`;
   exampleQr.style.padding = `${paddingNum/2}px`;
 });
 
 mainColorDiv.addEventListener("input", (event) => {
   const color = event.target.value;
-  browser.storage.local.set({ mainColor: color });
+  storage.set({ mainColor: color });
   generateQR();
 });
 
 bgColorDiv.addEventListener("input", (event) => {
   const color = event.target.value;
-  browser.storage.local.set({ bgColor: color });
+  storage.set({ bgColor: color });
   generateQR();
   exampleQr.style.background = color;
 });

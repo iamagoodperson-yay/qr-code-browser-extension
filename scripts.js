@@ -27,7 +27,7 @@ const expandCanvas = (ogCanvas) => {
   canvas.height = ogCanvas.height + padding * 2;
 
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "white";
+  ctx.fillStyle = bgColor;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(ogCanvas, padding, padding);
 
@@ -57,13 +57,14 @@ const generateQR = async () => {
   });
   linkInput.value = tab.url;
   qrCode = new QRCode("qr-code", {
-      text: tab.url,
-      width: 256,
-      height: 256,
-      colorDark: mainColor,
-      colorLight: bgColor,
-      correctLevel: QRCode.CorrectLevel.M,
-    });
+    text: tab.url,
+    width: 256,
+    height: 256,
+    colorDark: mainColor,
+    colorLight: bgColor,
+    correctLevel: QRCode.CorrectLevel.M,
+  });
+  qrCodeContainer.style.background = bgColor;
 }
 
 const init = async () => {

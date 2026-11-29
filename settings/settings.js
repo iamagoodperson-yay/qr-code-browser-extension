@@ -44,11 +44,14 @@ const load = async () => {
   const padding = paddingNum ?? 16;
   paddingDiv.value = padding;
   paddingValue.textContent = `${padding}px`;
+  exampleQr.style.padding = `${paddingNum/2}px`;
 
   const { mainColor: main } = await browser.storage.local.get("mainColor");
   mainColorDiv.value = main ?? "#000000";
   const { bgColor: bg } = await browser.storage.local.get("bgColor");
-  bgColorDiv.value = bg ?? "#ffffff";
+  const bgColor = bg ?? "#ffffff";
+  bgColorDiv.value = bgColor;
+  exampleQr.style.background = bgColor;
 };
 
 const init = async () => {
@@ -67,6 +70,7 @@ paddingDiv.addEventListener("input", (event) => {
   const paddingNum = Number(event.target.value);
   browser.storage.local.set({ paddingNum: paddingNum });
   paddingValue.textContent = `${paddingNum}px`;
+  exampleQr.style.padding = `${paddingNum/2}px`;
 });
 
 mainColorDiv.addEventListener("input", (event) => {
@@ -79,7 +83,5 @@ bgColorDiv.addEventListener("input", (event) => {
   const color = event.target.value;
   browser.storage.local.set({ bgColor: color });
   generateQR();
+  exampleQr.style.background = color;
 });
-
-// ギリギリで愛し合いましょう
-// 嘘も萌え尽くして夢にして

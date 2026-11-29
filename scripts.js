@@ -50,7 +50,7 @@ const load = async () => {
   bgColor = bg ?? bgColor;
 }
 
-const setCurrentLink = async () => {
+const generateQR = async () => {
   const [tab] = await browser.tabs.query({
     active: true,
     lastFocusedWindow: true
@@ -68,7 +68,7 @@ const setCurrentLink = async () => {
 
 const init = async () => {
   await load();
-  await setCurrentLink();
+  await generateQR();
 }
 init();
 

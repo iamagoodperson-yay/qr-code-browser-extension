@@ -14,24 +14,35 @@
       <a href="../popup.html" class="back">⬅</a>
       <h1>Settings</h1>
     </div>
+
     <div class="setting">
       <label for="dark-mode-toggle">Dark Mode</label>
       <input type="checkbox" id="dark-mode-toggle" ${isDarkMode ? 'checked' : ''}>
     </div>
+
     <div class="setting">
       <label for="padding">Padding around QR code</label>
       <input type="range" id="padding" min="0" max="50" value="${padding}">
       <span id="padding-value">${padding}px</span>
     </div>
-    <div class="setting">
-      <label for="main-color">QR Code Main Color</label>
-      <input type="color" id="main-color">
-    </div>
-    <div class="setting">
-      <label for="bg-color">QR Code Background Color</label>
-      <input type="color" id="bg-color">
+
+    <div class="color-container">
+      <div class="color-settings">
+        <div class="color-setting">
+          <label for="main-color">QR Code Main Color</label>
+          <input type="color" id="main-color">
+        </div>
+
+        <div class="color-setting">
+          <label for="bg-color">QR Code Background Color</label>
+          <input type="color" id="bg-color">
+        </div>
+      </div>
+      <div id="example-qr"></div>
     </div>
   </main>
+
+  <script src="../node_modules/qrcodejs/qrcode.min.js"></script>
   <script src="settings.js" defer></script>
 </body>
 

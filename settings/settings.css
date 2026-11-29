@@ -17,3 +17,33 @@
   gap: 8px;
   align-items: center;
 }
+
+.color-container {
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.color-settings {
+  height: 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.color-setting {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+}
+
+#example-qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+  padding: 16px;
+}

@@ -4,11 +4,16 @@ const paddingValue = document.getElementById("padding-value");
 const mainColorDiv = document.getElementById("main-color");
 const bgColorDiv = document.getElementById("bg-color");
 const exampleQr = document.getElementById("example-qr");
+const resetSettingsBtn = document.getElementById("reset-settings");
+
 const html = document.documentElement;
 const storage = browser.storage.local;
 
 const url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-var isDarkMode;
+var isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+var padding = 16;
+var mainColor = "#000000";
+var bgColor = "#ffffff";
 
 const changeMode = (isDark) => {
   if (isDark) {
@@ -21,11 +26,9 @@ const changeMode = (isDark) => {
 }
 
 const generateQR = async () => {
-  for (const child of exampleQr.children) {
-    child.remove();
-  }
+  exampleQr.replaceChildren();
 
-  qrCode = new QRCode("example-qr", {
+  new QRCode("example-qr", {
     text: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     width: 96,
     height: 96,
@@ -37,21 +40,22 @@ const generateQR = async () => {
 
 const load = async () => {
   const { darkMode } = await storage.get("darkMode");
-  isDarkMode = darkMode;
+  isDarkMode = darkMode ?? isDarkMode;
   darkModeCheckbox.checked = isDarkMode;
   changeMode(isDarkMode);
 
   const { paddingNum } = await storage.get("paddingNum");
-  const padding = paddingNum ?? 16;
+  padding = paddingNum ?? padding;
   paddingDiv.value = padding;
   paddingValue.textContent = `${padding}px`;
   exampleQr.style.padding = `${paddingNum*0.375}px`;
 
   const { mainColor: main } = await storage.get("mainColor");
-  mainColorDiv.value = main ?? "#000000";
+  mainColor = main ?? mainColor;
+  mainColorDiv.value = mainColor;
 
   const { bgColor: bg } = await storage.get("bgColor");
-  const bgColor = bg ?? "#ffffff";
+  bgColor = bg ?? bgColor;
   bgColorDiv.value = bgColor;
   exampleQr.style.background = bgColor;
 };
@@ -86,4 +90,28 @@ bgColorDiv.addEventListener("input", (event) => {
   storage.set({ bgColor: color });
   generateQR();
   exampleQr.style.background = color;
+});
+
+resetSettingsBtn.addEventListener("click", async () => {
+  isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  padding = 16;
+  mainColor = "#000000";
+  bgColor = "#ffffff";
+
+  darkModeCheckbox.checked = isDarkMode;
+  paddingDiv.value = padding;
+  paddingValue.textContent = `${padding}px`;
+  exampleQr.style.padding = `${padding*0.375}px`;
+  mainColorDiv.value = mainColor;
+  bgColorDiv.value = bgColor;
+  exampleQr.style.background = bgColor;
+
+  generateQR();
+
+  await storage.set({
+    darkMode: isDarkMode,
+    paddingNum: padding,
+    mainColor: mainColor,
+    bgColor: bgColor
+  });
 });

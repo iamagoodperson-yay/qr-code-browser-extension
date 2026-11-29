@@ -3,6 +3,7 @@ const linkInput = document.getElementById("cur-link");
 const copyButton = document.getElementById("copy-btn");
 const downloadButton = document.getElementById("download-btn");
 const resetButton = document.getElementById("reset-btn");
+
 const html = document.documentElement;
 const storage = browser.storage.local;
 

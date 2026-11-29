@@ -1,5 +1,6 @@
 const historyContainer = document.getElementById("history-list");
 const clearHistoryButton = document.getElementById("clear-history");
+
 const html = document.documentElement;
 const storage = browser.storage.local;
 
@@ -77,7 +78,5 @@ init();
 
 clearHistoryButton.addEventListener("click", async () => {
   await storage.set({ history: [] });
-  while (historyContainer.firstChild) {
-    historyContainer.firstChild.remove();
-  }
+  historyContainer.replaceChildren();
 });

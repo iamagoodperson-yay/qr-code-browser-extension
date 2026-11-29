@@ -18,6 +18,11 @@
       <label for="dark-mode-toggle">Dark Mode</label>
       <input type="checkbox" id="dark-mode-toggle" ${isDarkMode ? 'checked' : ''}>
     </div>
+    <div class="setting">
+      <label for="padding">Padding around QR code</label>
+      <input type="range" id="padding" min="0" max="50" value="${padding}">
+      <span id="padding-value">${padding}px</span>
+    </div>
   </main>
   <script src="settings.js" defer></script>
 </body>

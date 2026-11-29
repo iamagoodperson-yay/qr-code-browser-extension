@@ -1,6 +1,8 @@
 const darkModeCheckbox = document.getElementById("dark-mode-toggle");
 const paddingDiv = document.getElementById("padding");
 const paddingValue = document.getElementById("padding-value");
+const mainColor = document.getElementById("main-color");
+const bgColor = document.getElementById("bg-color");
 const html = document.documentElement;
 var isDarkMode;
 
@@ -24,6 +26,11 @@ const load = async () => {
   const padding = paddingNum ?? 16;
   paddingDiv.value = padding;
   paddingValue.textContent = `${padding}px`;
+
+  const { mainColor: main } = await browser.storage.local.get("mainColor");
+  mainColor.value = main ?? "#000000";
+  const { bgColor: bg } = await browser.storage.local.get("bgColor");
+  bgColor.value = bg ?? "#ffffff";
 };
 load();
 
@@ -37,4 +44,14 @@ paddingDiv.addEventListener("input", (event) => {
   const paddingNum = Number(event.target.value);
   browser.storage.local.set({ paddingNum: paddingNum });
   paddingValue.textContent = `${paddingNum}px`;
+});
+
+mainColor.addEventListener("input", (event) => {
+  const color = event.target.value;
+  browser.storage.local.set({ mainColor: color });
+});
+
+bgColor.addEventListener("input", (event) => {
+  const color = event.target.value;
+  browser.storage.local.set({ bgColor: color });
 });

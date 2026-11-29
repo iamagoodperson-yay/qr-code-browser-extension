@@ -3,7 +3,6 @@
 :root {
   --text-color: black;
   --background: white;
-  --accent: #0078D4;
 }
 
 :root[data-theme="dark"] {
@@ -26,6 +25,7 @@
 
 body {
   width: 400px;
+  height: 500px;
   color: var(--text-color);
   background: var(--background);
   font-family: "Noto Sans", Arial, Helvetica, sans-serif;

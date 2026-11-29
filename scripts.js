@@ -6,6 +6,8 @@ const html = document.documentElement;
 
 var isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 var padding = 16;
+var mainColor = "#000000";
+var bgColor = "#ffffff";
 var qrCode;
 
 const changeMode = (isDark) => {
@@ -34,14 +36,19 @@ const expandCanvas = (ogCanvas) => {
 
 const load = async () => {
   const { darkMode } = await browser.storage.local.get("darkMode");
-  isDarkMode = darkMode;
+  isDarkMode = darkMode ?? isDarkMode;
   changeMode(isDarkMode);
 
   const { paddingNum } = await browser.storage.local.get("paddingNum");
-  padding = paddingNum;
+  padding = paddingNum ?? padding;
   qrCodeContainer.style.padding = `${padding}px`;
+
+  const { mainColor: main } = await browser.storage.local.get("mainColor");
+  mainColor = main ?? mainColor;
+  console.log("mainColor:", main);
+  const { bgColor: bg } = await browser.storage.local.get("bgColor");
+  bgColor = bg ?? bgColor;
 }
-load();
 
 const setCurrentLink = async () => {
   const [tab] = await browser.tabs.query({
@@ -53,12 +60,17 @@ const setCurrentLink = async () => {
       text: tab.url,
       width: 256,
       height: 256,
-      colorDark: "#000000",
-      colorLight: "#ffffff",
+      colorDark: mainColor,
+      colorLight: bgColor,
       correctLevel: QRCode.CorrectLevel.M,
     });
 }
-setCurrentLink();
+
+const init = async () => {
+  await load();
+  await setCurrentLink();
+}
+init();
 
 linkInput.addEventListener("input", (event) => {
   const newUrl = event.target.value;

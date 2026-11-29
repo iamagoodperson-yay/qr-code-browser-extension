@@ -10,30 +10,6 @@ var mainColor = "#000000";
 var bgColor = "#ffffff";
 var qrCode;
 
-const changeMode = (isDark) => {
-  if (isDark) {
-    html.dataset.theme = "dark";
-    html.style.setProperty('color-scheme', 'dark');
-  } else {
-    html.dataset.theme = "light";
-    html.style.setProperty('color-scheme', 'light');
-  }
-}
-
-const expandCanvas = (ogCanvas) => {
-  const canvas = document.createElement("canvas");
-  
-  canvas.width = ogCanvas.width + padding * 2;
-  canvas.height = ogCanvas.height + padding * 2;
-
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = bgColor;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(ogCanvas, padding, padding);
-
-  return canvas;
-}
-
 const load = async () => {
   const { darkMode } = await browser.storage.local.get("darkMode");
   isDarkMode = darkMode ?? isDarkMode;
@@ -45,7 +21,6 @@ const load = async () => {
 
   const { mainColor: main } = await browser.storage.local.get("mainColor");
   mainColor = main ?? mainColor;
-  console.log("mainColor:", main);
   const { bgColor: bg } = await browser.storage.local.get("bgColor");
   bgColor = bg ?? bgColor;
 }
@@ -73,6 +48,47 @@ const init = async () => {
 }
 init();
 
+const changeMode = (isDark) => {
+  if (isDark) {
+    html.dataset.theme = "dark";
+    html.style.setProperty('color-scheme', 'dark');
+  } else {
+    html.dataset.theme = "light";
+    html.style.setProperty('color-scheme', 'light');
+  }
+}
+
+const expandCanvas = (ogCanvas) => {
+  const canvas = document.createElement("canvas");
+  
+  canvas.width = ogCanvas.width + padding * 2;
+  canvas.height = ogCanvas.height + padding * 2;
+
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(ogCanvas, padding, padding);
+
+  return canvas;
+}
+
+const saveInHistory = async () => {
+  const entry = {
+    time: Date.now(),
+    url: linkInput.value,
+    mainColor: mainColor,
+    bgColor: bgColor,
+    padding: padding
+  }
+
+  const { history = [] } = await browser.storage.local.get("history");
+  history.unshift(entry);
+  if (history.length > 25) {
+    history.pop();
+  }
+  await browser.storage.local.set({ history });
+}
+
 linkInput.addEventListener("input", (event) => {
   const newUrl = event.target.value;
   qrCode.makeCode(newUrl);
@@ -90,6 +106,7 @@ copyButton.addEventListener("click", async () => {
         "image/png": blob
       })
     ]);
+    await saveInHistory();
 
     const originalText = copyButton.textContent;
     copyButton.textContent = "Copied!";
@@ -102,10 +119,17 @@ copyButton.addEventListener("click", async () => {
 downloadButton.addEventListener("click", () => {
   const ogCanvas = qrCodeContainer.querySelector("canvas");
   if (ogCanvas) {
+    saveInHistory();
     const canvas = expandCanvas(ogCanvas);
     const link = document.createElement("a");
     link.href = canvas.toDataURL("image/png");
     link.download = "qr-code.png";
     link.click(); // holy moly is that a link click reference
+
+    const originalText = downloadButton.textContent;
+    downloadButton.textContent = "Saved!";
+    setTimeout(() => {
+      downloadButton.textContent = originalText;
+    }, 2000);
   }
 });

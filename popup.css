@@ -6,6 +6,11 @@
   align-items: center;
 }
 
+.header div {
+  display: flex;
+  gap: 8px;
+}
+
 .header a {
   font-size: 2rem;
 }

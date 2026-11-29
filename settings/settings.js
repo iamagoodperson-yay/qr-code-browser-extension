@@ -20,8 +20,8 @@ const load = async () => {
   darkModeCheckbox.checked = isDarkMode;
   changeMode(isDarkMode);
 
-  const { padding } = await browser.storage.local.get("padding");
-  if (!padding) padding = 10;
+  const { paddingNum } = await browser.storage.local.get("paddingNum");
+  const padding = paddingNum ?? 16;
   paddingDiv.value = padding;
   paddingValue.textContent = `${padding}px`;
 };
@@ -35,6 +35,6 @@ darkModeCheckbox.addEventListener("change", (event) => {
 
 paddingDiv.addEventListener("input", (event) => {
   const paddingNum = Number(event.target.value);
-  browser.storage.local.set({ padding: paddingNum });
+  browser.storage.local.set({ paddingNum: paddingNum });
   paddingValue.textContent = `${paddingNum}px`;
 });

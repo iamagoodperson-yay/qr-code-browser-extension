@@ -5,7 +5,7 @@ const downloadButton = document.getElementById("download-btn");
 const html = document.documentElement;
 
 var isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-var padding = 10;
+var padding = 16;
 var qrCode;
 
 const changeMode = (isDark) => {
@@ -36,6 +36,10 @@ const load = async () => {
   const { darkMode } = await browser.storage.local.get("darkMode");
   isDarkMode = darkMode;
   changeMode(isDarkMode);
+
+  const { paddingNum } = await browser.storage.local.get("paddingNum");
+  padding = paddingNum;
+  qrCodeContainer.style.padding = `${padding}px`;
 }
 load();
 

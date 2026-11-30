@@ -2,8 +2,7 @@ browser.runtime.onInstalled.addListener(() => {
   browser.contextMenus.create({
     id: "generate-qr-select",
     title: "Generate QR code",
-    contexts: ["selection"],
-    image: "icons/icon-48.png"
+    contexts: ["selection"]
   });
 });
 
@@ -11,8 +10,7 @@ browser.runtime.onInstalled.addListener(() => {
   browser.contextMenus.create({
     id: "generate-qr-link",
     title: "Generate QR code",
-    contexts: ["link"],
-    image: "icons/icon-48.png"
+    contexts: ["link"]
   });
 });
 

@@ -19,8 +19,8 @@ A browser extension for QR code generation
   - There's also a reset to default button
 
 # How to demo
-## Download from chrome extension store
-[placeholder](placeholder)
+## Test in chrome extension store
+It costs $5 to be able to upload extensions so no.
 
 ## Test locally
 1. Download this repository

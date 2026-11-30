@@ -19,13 +19,20 @@ const load = async () => {
     active: true,
     lastFocusedWindow: true
   });
-  const { currTab } = await storage.get("currTab");
-  if (currTab === tab.id) {
+  const { openedFromContextMenu } = await storage.get("openedFromContextMenu");
+  if (openedFromContextMenu) {
+    await storage.set({ openedFromContextMenu: false });
     const { link } = await storage.get("link");
     linkTxt = link ?? linkTxt;
   } else {
-    linkTxt = tab.url;
-    await storage.set({ currTab: tab.id, link: linkTxt });
+    const { currTab } = await storage.get("currTab");
+    if (currTab === tab.id) {
+      const { link } = await storage.get("link");
+      linkTxt = link ?? linkTxt;
+    } else {
+      linkTxt = tab.url;
+      await storage.set({ currTab: tab.id, link: linkTxt });
+    }
   }
   linkInput.value = linkTxt;
 

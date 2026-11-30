@@ -18,7 +18,7 @@ const changeMode = (isDark) => {
 
 const load = async () => {
   const { darkMode } = await storage.get("darkMode");
-  isDarkMode = darkMode;
+  isDarkMode = darkMode ?? isDarkMode;
   changeMode(isDarkMode);
 
   const { history: hist } = await storage.get("history");
@@ -40,6 +40,9 @@ const load = async () => {
 
     const urlText = document.createElement("span");
     urlText.textContent = entry.url;
+
+    const btnContainer = document.createElement("div");
+    qrCodeContainer.classList.add("btn-container");
     
     const setCurrBtn = document.createElement("button");
     setCurrBtn.textContent = "↩️";
@@ -65,8 +68,9 @@ const load = async () => {
 
     historyEntry.appendChild(qrCodeContainer);
     historyEntry.appendChild(urlText);
-    historyEntry.appendChild(setCurrBtn);
-    historyEntry.appendChild(delBtn);
+    btnContainer.appendChild(setCurrBtn);
+    btnContainer.appendChild(delBtn);
+    historyEntry.appendChild(btnContainer);
     historyContainer.appendChild(historyEntry);
   }
 }

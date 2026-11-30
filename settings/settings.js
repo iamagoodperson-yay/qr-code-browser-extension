@@ -40,7 +40,6 @@ const generateQR = async () => {
 
 const load = async () => {
   const { darkMode } = await storage.get("darkMode");
-  console.log("darkMode:", darkMode);
   isDarkMode = darkMode ?? isDarkMode;
   darkModeCheckbox.checked = isDarkMode;
   changeMode(isDarkMode);

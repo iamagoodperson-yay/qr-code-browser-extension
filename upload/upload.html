@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../globals.css">
+  <link rel="stylesheet" href="upload.css">
+</head>
+
+<body>
+  <main>
+    <div class="header">
+      <a href="../popup.html" class="back">⬅️</a>
+      <h1>📷 Scan QR Code</h1>
+    </div>
+    <div class="upload-container">
+      <label for="qr-image">Upload a QR code image</label>
+      <input id="qr-image" type="file" accept="image/*">
+      <p id="scan-status">Choose an image containing a QR code.</p>
+      <p id="decoded-text" hidden></p>
+    </div>
+  </main>
+
+  <script src="../node_modules/jsqr/dist/jsQR.js"></script>
+  <script src="upload.js" defer></script>
+</body>
+
+</html>

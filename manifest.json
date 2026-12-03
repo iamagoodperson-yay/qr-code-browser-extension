@@ -1,6 +1,6 @@
 {
   "name": "QR Code Browser Extension",
-  "description": "Browser extension that generates qr codes in browser",
+  "description": "A browser extension for QR code generation",
   "version": "1.0",
   "manifest_version": 3,
   "permissions": [
